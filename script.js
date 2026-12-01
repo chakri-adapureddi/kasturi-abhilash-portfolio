@@ -1,70 +1,117 @@
 
-// ================================
-// 1. REVEAL SECTIONS ON SCROLL
-// ================================
+/* =========================================
+   KASTURI ABHILASH - PORTFOLIO JAVASCRIPT
+========================================= */
 
-const sections = document.querySelectorAll(".section");
+// Mobile navigation
+const menuBtn = document.querySelector(".menu-btn");
+const navbar = document.querySelector(".navbar");
+const navLinks = document.querySelectorAll(".navbar a");
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
+if (menuBtn && navbar) {
+    menuBtn.addEventListener("click", () => {
+        navbar.classList.toggle("active");
+
+        const isOpen = navbar.classList.contains("active");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
-}, {
-    threshold: 0.15
-});
-
-sections.forEach((section) => {
-    observer.observe(section);
-});
-
-
-// ================================
-// 2. NAVIGATION ACTIVE LINK
-// ================================
-
-const navLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-    let currentSection = "";
-
-    document.querySelectorAll("main section").forEach((section) => {
-        const sectionTop = section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
-        }
-    });
-
-    navLinks.forEach((link) => {
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + currentSection) {
-            link.classList.add("active");
-        }
-    });
-});
-
-
-// ================================
-// 3. FOOTER CURRENT YEAR
-// ================================
-
-const footerText = document.querySelector("footer p");
-
-if (footerText) {
-    footerText.textContent =
-        `© ${new Date().getFullYear()} Kasturi Abhilash. All rights reserved.`;
 }
 
+// Close mobile menu after clicking a navigation link
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        if (navbar) {
+            navbar.classList.remove("active");
+        }
 
-// ================================
-// 4. HERO TEXT ANIMATION
-// ================================
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+});
 
-const heroHeading = document.querySelector(".hero h1");
+// Automatically update footer year
+const yearElement = document.querySelector("#year");
 
-if (heroHeading) {
-    heroHeading.classList.add("animated-heading");
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+// Smooth scrolling for internal links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (event) {
+        const targetId = this.getAttribute("href");
+
+        if (!targetId || targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+});
+
+// Highlight active navigation link while scrolling
+const sections = document.querySelectorAll("section[id]");
+
+if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute("id");
+
+                navLinks.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === `#${currentId}`
+                    );
+                });
+            }
+        });
+    }, {
+        threshold: 0.25,
+        rootMargin: "-80px 0px -35% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+}
+
+// Check profile image
+const profileImage = document.querySelector(".profile-pic");
+
+if (profileImage) {
+    profileImage.addEventListener("error", () => {
+        console.warn(
+            "Profile image not found. Check that profile.jpg is uploaded to the repository."
+        );
+    });
+}
+
+// Reveal sections when they enter the screen
+const revealElements = document.querySelectorAll(
+    ".education-card, .skill-card, .interest-card, .project-card"
+);
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+    });
 }
