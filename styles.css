@@ -476,3 +476,133 @@ button { font: inherit; }
     .footer { flex-direction: column; text-align: center; padding: 22px 6%; }
     .thankyou h2 { letter-spacing: -1.5px; }
 }
+/* =========================================
+   MY CV / RESUME SECTION
+========================================= */
+
+.cv-section {
+    background:
+        radial-gradient(circle at 85% 40%, rgba(214,173,85,0.09), transparent 30%),
+        var(--bg-soft);
+}
+
+.cv-container {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+    padding: 45px;
+    background: linear-gradient(135deg, #151515, #0d0d0d);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+}
+
+.cv-content {
+    max-width: 550px;
+}
+
+.cv-icon {
+    color: var(--gold);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cv-content h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.cv-content h4 {
+    color: var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.cv-content p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 25px;
+    background: var(--gold);
+    color: #090909;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+.cv-btn:hover {
+    background: transparent;
+    color: var(--gold-bright);
+    transform: translateY(-4px);
+}
+
+.cv-preview {
+    padding: 12px;
+    border: 1px solid var(--gold-dark);
+    background: rgba(214,173,85,0.06);
+    box-shadow: 12px 12px 0 rgba(214,173,85,0.07);
+    transition: 0.35s ease;
+}
+
+.cv-preview:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold-bright);
+}
+
+.cv-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    object-fit: contain;
+    background: #111;
+}
+
+/* CV RESPONSIVE DESIGN */
+
+@media (max-width: 780px) {
+    .cv-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 28px;
+    }
+
+    .cv-content h3 {
+        font-size: 1.8rem;
+    }
+
+    .cv-preview {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .cv-container {
+        padding: 20px;
+    }
+
+    .cv-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .cv-content h4 {
+        font-size: 0.8rem;
+    }
+
+    .cv-btn {
+        width: 100%;
+    }
+}
